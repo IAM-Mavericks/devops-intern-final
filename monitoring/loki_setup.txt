@@ -1,0 +1,8 @@
+1. How Loki was started:
+Command: docker run -d --name=loki -p 3100:3100 grafana/loki:latest
+
+2. Log Forwarding Setup:
+Configured the Docker daemon to use the Loki logging driver to automatically ship container outputs to port 3100.
+
+3. Command used to view logs via CLI:
+Command: curl -G "http://localhost:3100/loki/api/v1/query_range" --data-urlencode 'query={job="hello-devops"}'
